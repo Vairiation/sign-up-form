@@ -46,6 +46,16 @@ h1, h2, h3, h4, h5, h6 {
   isolation: isolate;
 }
 
+/* Added in reset for form input styling */
+
+input, select, textarea, button {
+    border: none;
+}
+
+input:focus, select:focus, textarea:focus, button:focus {
+    outline: none;
+}
+
 /* Regular Styling */
 
 .container {
@@ -80,7 +90,6 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   margin: 10px 20px;
   padding: 10px;
-  border: solid 4px black;
 }
 
 .input-row div {
@@ -105,5 +114,19 @@ h1, h2, h3, h4, h5, h6 {
 label {
   position: absolute;
   left: 10px;
-  bottom: 5px;
+  top: 2px;
+  transition: .1s;
+}
+
+input {
+  border-bottom: 1px black solid;
+}
+
+input:focus {
+  border: 1px green solid;
+}
+
+input:focus ~ label {
+  top: -18px;
+  font-size: 0.9rem; 
 }
