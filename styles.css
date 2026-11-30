@@ -188,6 +188,7 @@ button {
   border-radius: 5px;
   background-color: transparent;
   transition: .1s;
+  margin-bottom: 10px;
 }
 
 button:hover {
