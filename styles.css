@@ -178,6 +178,24 @@ h2 {
   font-size: 4rem;
 }
 
+button {
+  height: 100px;
+  width: 300px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  padding: 10px 20px;
+  border: 2px solid grey;
+  border-radius: 5px;
+  background-color: transparent;
+  transition: .1s;
+}
+
+button:hover {
+  border-color: green;
+  background-color: green;
+  color: white;
+}
+
 a {
   text-transform: uppercase;
   font-weight: 900;
