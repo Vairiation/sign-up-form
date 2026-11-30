@@ -153,6 +153,10 @@ input:not(:placeholder-shown) ~ label {
   background-color: none;
 }
 
+input:user-invalid {
+  border-color: transparent transparent red transparent;
+}
+
 input:focus {
   border: 2px green solid;
   border-radius: 5px;
@@ -170,8 +174,6 @@ input:focus ~ label {
   color: white;
 }
 
-input:user-invalid {
-  border-color: transparent transparent red transparent;
 h2 {
   font-size: 4rem;
 }
