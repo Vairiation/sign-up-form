@@ -58,6 +58,10 @@ input:focus, select:focus, textarea:focus, button:focus {
 
 /* Regular Styling */
 
+body {
+  font-family: sans-serif;
+}
+
 .container {
   display: flex;
   height: 100vh;
@@ -86,14 +90,15 @@ input:focus, select:focus, textarea:focus, button:focus {
 .input-row {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: left;
   align-items: center;
-  margin: 10px 20px;
-  padding: 10px;
+  margin: 50px 0px;
+  gap: 130px;
 }
 
 .input-row div {
   position: relative;
+  margin: 20px 0;
 }
 
 .icon {
@@ -107,26 +112,63 @@ input:focus, select:focus, textarea:focus, button:focus {
   background-color: blue;
 }
 
-.form {
+.form-container {
   width: 60%;
+  padding-left: 100px;
 }
 
 label {
   position: absolute;
-  left: 10px;
-  top: 2px;
+  left: 5px;
+  top: 5px;
   transition: .1s;
+  font-size: 1.5rem;
+  color: grey;
 }
 
 input {
-  border-bottom: 1px black solid;
+  border: 2px solid;
+  border-color: transparent transparent grey transparent;
+  border-radius: 2px;
+  position: relative;
+  height: 40px;
+  width: 300px;
+  font-size: 1.5rem;
+  padding: 10px 0 0 2px;
+}
+
+input:not(:placeholder-shown) {
+  border-bottom: 2px grey solid;
+}
+
+input:not(:placeholder-shown) ~ label {
+  top: -18px;
+  left: 0px;
+  border: 1px solid;
+  border-color: transparent transparent grey transparent;
+  padding: 2px 4px 0px 4px;
+  font-size: 1rem; 
+  font-weight: 900;
+  background-color: none;
 }
 
 input:focus {
-  border: 1px green solid;
+  border: 2px green solid;
+  border-radius: 5px;
 }
 
 input:focus ~ label {
   top: -18px;
-  font-size: 0.9rem; 
+  left: 8px;
+  font-size: 1rem; 
+  font-weight: 900;
+  padding: 2px 4px 0px 4px;
+  border: 1px solid green;
+  border-radius: 5px;
+  background-color: green;
+  color: white;
+}
+
+input:user-invalid {
+  border-color: transparent transparent red transparent;
 }
