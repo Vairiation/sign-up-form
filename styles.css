@@ -124,6 +124,7 @@ label {
   transition: .1s;
   font-size: 1.5rem;
   color: grey;
+  text-transform: uppercase;
 }
 
 input {
@@ -171,4 +172,18 @@ input:focus ~ label {
 
 input:user-invalid {
   border-color: transparent transparent red transparent;
+h2 {
+  font-size: 4rem;
+}
+
+a {
+  text-transform: uppercase;
+  font-weight: 900;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: .1s;
+}
+a:hover {
+  border-color: transparent transparent green transparent;
+  color: green;
 }
