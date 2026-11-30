@@ -1,3 +1,13 @@
+:root {
+  --odin-background-color: oklch(0.21 0.034 264.665009);
+  --odin-lighter-background-color: oklch(0.278 0.033 256.847992);
+  --odin-lightest-background-color: oklab(0.373 -0.00606 -0.033456 / 0.5);
+  --odin-h-color: oklch(0.928 0.006 264.531006);
+  --odin-text-color: oklch(0.872 0.01 258.338013);
+  --odin-accent-color: oklch(0.511 0.096 186.391006);
+  --odin-optional-color: oklch(0.707 0.022 261.325012);
+}
+
 /*
   Josh's Custom CSS Reset
   https://www.joshwcomeau.com/css/custom-css-reset/
@@ -60,6 +70,7 @@ input:focus, select:focus, textarea:focus, button:focus {
 
 body {
   font-family: sans-serif;
+  background-color: var(--odin-background-color);
 }
 
 .container {
@@ -72,19 +83,77 @@ body {
 .preview {
   display: flex;
   flex-direction: column;
+  position:relative;
   height: 100%;
   width: 40%;
-  background-color: grey;
+  background-color: var(--odin-background-color);
   justify-content: center;
   align-items: center;
+  color: var(--odin-optional-color);
+  border-right: 2px solid var(--odin-lighter-background-color);
+}
+
+img {
+  position: absolute;
+  top: 20px;
+  left: 20px;
 }
 
 .preview-card {
   flex-direction: column;
   flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 700px;
   width: 90%;
   max-width: 500px;
-  background-color: white;
+  background-color: var(--odin-lighter-background-color);
+  position: relative;
+  border-radius: 16px;
+}
+
+.banner {
+  height: 150px;
+  background-color: var(--odin-lightest-background-color);
+  border-radius: 16px 16px 0 0;
+}
+
+.profile-content {
+  padding-top: 75px;
+}
+
+.preview-row {
+  font-size: 2rem;
+  padding: 0 25px 0 25px;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10px;
+  height: 100px;
+  width: 100px;
+  position: absolute;
+  top: 100px;
+  left: 25px;
+  border-radius: 50px;
+  background-color: var(--odin-accent-color);
+  margin: 0;
+}
+
+.email, .number {
+  font-size: 1.5rem;
+  padding-left: 20px;
+}
+
+.preview-row p {
+  position: relative;
+  top: 77.5px;
+  background-color: var(--odin-lightest-background-color);
+  height: 200px;
+  padding: 10px 20px;
+  border-radius: 12px;
 }
 
 .input-row {
@@ -101,17 +170,6 @@ body {
   margin: 20px 0;
 }
 
-.icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-left: 10px;
-  height: 50px;
-  width: 50px;
-  border-radius: 25px;
-  background-color: blue;
-}
-
 .form-container {
   width: 60%;
   padding-left: 100px;
@@ -123,30 +181,32 @@ label {
   top: 5px;
   transition: .1s;
   font-size: 1.5rem;
-  color: grey;
+  color: var(--odin-optional-color);
   text-transform: uppercase;
 }
 
 input {
   border: 2px solid;
-  border-color: transparent transparent grey transparent;
+  border-color: transparent transparent var(--odin-optional-color) transparent;
   border-radius: 2px;
   position: relative;
   height: 40px;
   width: 300px;
   font-size: 1.5rem;
   padding: 10px 0 0 2px;
+  background-color: transparent;
+  color: var(--odin-text-color);
 }
 
 input:not(:placeholder-shown) {
-  border-bottom: 2px grey solid;
+  border-bottom: 2px var(--odin-optional-color) solid;
 }
 
 input:not(:placeholder-shown) ~ label {
   top: -18px;
   left: 0px;
   border: 1px solid;
-  border-color: transparent transparent grey transparent;
+  border-color: transparent transparent var(--odin-optional-color) transparent;
   padding: 2px 4px 0px 4px;
   font-size: 1rem; 
   font-weight: 900;
@@ -157,9 +217,13 @@ input:user-invalid {
   border-color: transparent transparent red transparent;
 }
 
+input:hover {
+  border-color: transparent transparent var(--odin-accent-color) transparent;
+}
+
 input:focus {
-  border: 2px green solid;
-  border-radius: 5px;
+  border: 2px var(--odin-accent-color) solid;
+  border-radius: 6px;
 }
 
 input:focus ~ label {
@@ -168,14 +232,15 @@ input:focus ~ label {
   font-size: 1rem; 
   font-weight: 900;
   padding: 2px 4px 0px 4px;
-  border: 1px solid green;
-  border-radius: 5px;
-  background-color: green;
+  border: 1px solid var(--odin-accent-color);
+  border-radius: 6px;
+  background-color: var(--odin-accent-color);
   color: white;
 }
 
 h2 {
   font-size: 4rem;
+  color: var(--odin-h-color);
 }
 
 button {
@@ -183,18 +248,18 @@ button {
   width: 300px;
   font-size: 1.5rem;
   font-weight: 900;
+  color: var(--odin-h-color);
   padding: 10px 20px;
-  border: 2px solid grey;
-  border-radius: 5px;
+  border: 2px solid var(--odin-optional-color);
+  border-radius: 12px;
   background-color: transparent;
   transition: .1s;
   margin-bottom: 10px;
 }
 
 button:hover {
-  border-color: green;
-  background-color: green;
-  color: white;
+  border-color: var(--odin-accent-color);
+  background-color: var(--odin-accent-color);
 }
 
 a {
@@ -204,7 +269,12 @@ a {
   text-decoration: none;
   transition: .1s;
 }
+
 a:hover {
-  border-color: transparent transparent green transparent;
-  color: green;
+  border-color: transparent transparent var(--odin-accent-color) transparent;
+  color: var(--odin-accent-color);
+}
+
+.form-container span {
+  color: var(--odin-optional-color);
 }
